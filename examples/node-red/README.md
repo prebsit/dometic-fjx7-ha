@@ -6,7 +6,7 @@ virtual switches called **Aircon**:
 | Control | Type | Does |
 |---|---|---|
 | AC active | Toggle | On (resumes the last mode, default Cool) / Off |
-| AC mode | Dropdown | Cool / Heat / Auto / Fan / Dry |
+| AC mode | Dropdown | Cool / Heat / Auto / Fan / Dry. Picked while the AC is off, it is kept for the next start |
 | AC power limit | Dropdown | **FJZ only.** Adaptive Power: 4A / 5A / 6A / 7A / Unlimited (needs `packages/adaptive_power.yaml`) |
 | AC sleep | Toggle | The AC's Sleep mode (moon icon, dimmed panel, quiet fan). Cool or Heat only, see below |
 | AC speed | Dropdown | Auto / Low / Medium / High / Turbo |
@@ -18,6 +18,14 @@ The GX lists switches alphabetically by name, with no way to set the order,
 so the names are chosen to sort with the main controls first and the lights last.
 
 Changes made on the AC's own panel or remote show up on the GX too.
+
+**Only *AC active* starts the aircon.** To the aircon a mode is also "turn on",
+so a mode picked on *AC mode* while it is off is not sent: the flow keeps it and
+*AC active* starts in it. And when the flows start (a Deploy of anything on the
+GX, Node-RED restarting, the GX booting) every switch hands back the value it
+had saved, as if someone had pressed it. The flow ignores the switches for the
+first 30 s after a start, so a press in that half minute does nothing: the
+*-> command* node says "start-up value ignored".
 
 **Sleep needs a compressor mode.** The AC only accepts Sleep in Cool or Heat
 (Dry and Auto untested). In Fan, or with the AC off, it silently ignores the
