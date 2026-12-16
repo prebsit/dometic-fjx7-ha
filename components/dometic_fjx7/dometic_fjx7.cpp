@@ -197,6 +197,7 @@ void DometicFJX7::handle_report_(const uint8_t *data, uint16_t length) {
   switch (param) {
     case DDM_PARAM_POWER:
       this->power_ = (value != 0);
+      this->publish_fan_speed_pct_();
       break;
     case DDM_PARAM_FAN_SPEED:
       this->fan_speed_ = value;
@@ -215,8 +216,7 @@ void DometicFJX7::handle_report_(const uint8_t *data, uint16_t length) {
       break;
     case DDM_PARAM_FAN_SPEED_PCT:
       this->fan_speed_pct_ = value;
-      if (this->fan_speed_pct_sensor_ != nullptr)
-        this->fan_speed_pct_sensor_->publish_state((float)value);
+      this->publish_fan_speed_pct_();
       break;
     case DDM_PARAM_INTERIOR_LIGHT:
       this->interior_light_state_ = (value != 0);
@@ -251,6 +251,16 @@ void DometicFJX7::handle_report_(const uint8_t *data, uint16_t length) {
         (float)this->measured_temp_milli_ / 1000.0f,
         this->sleep_active_);
   }
+}
+
+// The unit keeps reporting its last fan percentage after it is switched off
+// (seen on an FJX7: 100 % for hours with the AC off), so a graph or an
+// automation reading the sensor would think the fan is still running.
+// Publish 0 while the AC is off, and the reported value again once it is on.
+void DometicFJX7::publish_fan_speed_pct_() {
+  if (this->fan_speed_pct_sensor_ == nullptr)
+    return;
+  this->fan_speed_pct_sensor_->publish_state(this->power_ ? (float) this->fan_speed_pct_ : 0.0f);
 }
 
 // ---- Climate ----

@@ -30,4 +30,5 @@ packages:
       - packages/core.yaml
       - packages/ha.yaml
       # - packages/adaptive_power.yaml   # FJZ: yes. FJX: untested, try it and report back
+      # - packages/diagnostics.yaml      # optional: Bluetooth/WiFi signal, uptime, restart reason
     refresh: 1d

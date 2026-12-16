@@ -94,6 +94,7 @@ class DometicFJX7 : public ble_client::BLEClientNode, public Component {
  protected:
   void send_subscribe_(uint8_t param);
   void handle_report_(const uint8_t *data, uint16_t length);
+  void publish_fan_speed_pct_();
 
   uint16_t write_handle_{0};
   uint16_t notify_handle_{0};
