@@ -142,6 +142,7 @@ The firmware is split into packages, so you only build what you use. Every examp
 | `core.yaml` | Required. The component, Bluetooth, and the climate/light/sensor entities |
 | `ha.yaml` | Home Assistant (encrypted ESPHome API) |
 | `mqtt.yaml` | MQTT, for Node-RED on a Victron GX or any broker |
+| `diagnostics.yaml` | Optional. Bluetooth signal from the aircon, WiFi signal, uptime and the last restart reason, as diagnostic entities. Handy when the bridge or the aircon keeps dropping out |
 | `adaptive_power.yaml` | The FJZ's power limit (the Adaptive Power select). An FJX never reports one, and the ice9 page only shows the control once the aircon has |
 | `provisioning.yaml` | Setup hotspot + captive portal instead of compiled-in WiFi. Needs `ap_key` |
 | `autopair.yaml` | Pairs with whichever unit is put into pairing mode, or the one whose name is typed on the web page, instead of a compiled-in MAC |
@@ -338,7 +339,7 @@ Value 4 is not used.
 | 0x01 | R/W | Power (0=off, 1=on) |
 | 0x04 | R/W | Target temperature (millidegrees Celsius, LE uint32) |
 | 0x05 | R/W | Interior light (0=off, 1=on) |
-| 0x06 | R | Fan speed readback (0–100%) |
+| 0x06 | R | Fan speed readback (0–100%). The unit keeps its last value after power-off, so the Fan Speed sensor shows 0 while the AC is off |
 | 0x0A | R | Measured temperature (millidegrees Celsius) |
 | 0x0E | R/W | Exterior light (0=off, 1=on) |
 | 0x1B | R/W | Sleep mode flag (0=off, 1=on). See Sleep Mode section below |

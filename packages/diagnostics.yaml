@@ -1,0 +1,35 @@
+# Dometic FJX/FJZ bridge — diagnostics package (optional)
+#
+# Readings that help when the bridge or the aircon keeps dropping out:
+#   - Bluetooth signal from the aircon, as the board hears it
+#   - WiFi signal
+#   - Uptime (a reset back to 0 means the board restarted)
+#   - Why the board last restarted
+# All are diagnostic entities, so Home Assistant files them under the
+# device's Diagnostic section and leaves them off auto-generated dashboards.
+#
+# Needs core.yaml (it reads the fjx7_ble client defined there).
+
+debug:
+  update_interval: 5min
+
+sensor:
+  - platform: ble_client
+    type: rssi
+    ble_client_id: fjx7_ble
+    name: "AC Bluetooth Signal"
+    entity_category: diagnostic
+    update_interval: 60s
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    entity_category: diagnostic
+    update_interval: 60s
+  - platform: uptime
+    name: "Uptime"
+    entity_category: diagnostic
+
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: "Last Restart Reason"
+      entity_category: diagnostic

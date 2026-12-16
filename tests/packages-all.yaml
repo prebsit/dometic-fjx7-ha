@@ -16,3 +16,4 @@ packages:
   ha: !include ../packages/ha.yaml
   mqtt: !include ../packages/mqtt.yaml
   adaptive_power: !include ../packages/adaptive_power.yaml
+  diagnostics: !include ../packages/diagnostics.yaml
