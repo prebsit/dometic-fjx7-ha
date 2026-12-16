@@ -339,7 +339,7 @@ Value 4 is not used.
 | 0x01 | R/W | Power (0=off, 1=on) |
 | 0x04 | R/W | Target temperature (millidegrees Celsius, LE uint32) |
 | 0x05 | R/W | Interior light (0=off, 1=on) |
-| 0x06 | R | Fan speed readback (0–100%). The unit keeps its last value after power-off, so the Fan Speed sensor shows 0 while the AC is off |
+| 0x06 | R | Fan speed readback (0–100%). The unit keeps its last value after power-off, so the Fan Speed sensor shows 0 while the AC is off. On an FJX7 it reads 100 at every fan setting (Low, Medium, High, Turbo and Auto, tested in Fan only), so there it only tells you the fan is running |
 | 0x0A | R | Measured temperature (millidegrees Celsius) |
 | 0x0E | R/W | Exterior light (0=off, 1=on) |
 | 0x1B | R/W | Sleep mode flag (0=off, 1=on). See Sleep Mode section below |
